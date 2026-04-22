@@ -14,6 +14,8 @@ Notes
 	•	For selectors, I used: getByRole when possible,getByText, data-test 
 	•	I added validations after each important step (navigation, cart updates, checkout flow)
 	•	I avoided hard waits to keep tests stable
+    •	FullPurchase.txt file is the code that I created during the live challenge
+    •	FullPurchase.spec.ts file is an enhanced code
 
 ⸻
 

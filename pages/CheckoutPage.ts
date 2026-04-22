@@ -12,7 +12,6 @@ export class CheckoutPage {
         await this.page.getByRole('textbox', { name: 'Last Name' }).fill(lastName);
         await this.page.getByRole('textbox', { name: 'Zip/Postal Code' }).fill(zip);
         await this.page.locator('[data-test="continue"]').click();
-
     }
 
 

@@ -15,5 +15,6 @@ export class InventoryPage {
     async goToCart(){
         await this.page.locator('[data-test="shopping-cart-link"]').click();
 
+        
     }
 }

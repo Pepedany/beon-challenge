@@ -75,4 +75,4 @@ test('Booking API flow', async ({ request }) => {
   const confirm = await request.get(`${baseURL}/booking/${bookingId}`);
   expect(confirm.status()).toBe(404);
 
-});
+}); 

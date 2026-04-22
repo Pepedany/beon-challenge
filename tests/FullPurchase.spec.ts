@@ -49,4 +49,4 @@ test('Full checkout flow', async ({page}) => {
     await expect(page.getByText(/Thank you/)).toBeVisible();
 
 
-})
+})  
