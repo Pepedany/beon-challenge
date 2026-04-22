@@ -1,0 +1,47 @@
+import {test, expect} from '@playwright/test'
+import { LoginPage } from '../pages/loginPage'
+
+test.beforeEach(async ({page}) => {
+    const loginPage = new LoginPage (page);
+
+    await loginPage.goto();
+    await loginPage.login('standard_user','secret_sauce');
+    await expect(page).toHaveURL(/inventory/);
+})
+
+test('Full checkout flow', async ({page}) => {
+
+    //adding items to cart
+   
+    await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+    await page.locator('[data-test="add-to-cart-sauce-labs-bolt-t-shirt"]').click();
+    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('2');
+    await page.locator('[data-test="shopping-cart-link"]').click();
+
+
+    //validating number of items
+    const items = page.locator('[data-test="inventory-item"]');
+    const count = await items.count();
+
+    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText(String(count));
+    await page.locator('[data-test="checkout"]').click();
+    
+    //validating checkout stage 1
+    
+    await expect(page).toHaveURL(/checkout-step-one/);
+
+    //entering data on checkout stage 1
+    await page.locator('[data-test="firstName"]').fill('Daniel');
+    await page.locator('[data-test="lastName"]').fill ('Armendariz');
+    await page.locator('[data-test="postalCode"]').fill('123');
+    await page.locator('[data-test="continue"]').click();
+    
+    //validating checkout stage 2
+    await expect(page).toHaveURL(/checkout-step-two/);
+    await page.locator('[data-test="finish"]').click();
+
+    //validating success message
+    await expect(page.getByText(/Thank you for your order/)).toBeVisible();
+
+
+})
